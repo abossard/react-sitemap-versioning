@@ -38,7 +38,7 @@ Use web search tools aggressively — check npmjs.com and GitHub for type status
 
 ### Step 3: Analyze the Bundler
 
-**If webpack v5**: Load the skill reference at `~/.agents/skills/js-to-typescript-migration/references/webpack-v5-typescript.md` and follow its detailed guide for:
+**If webpack v5**: Load the skill reference at `.agents/skills/js-to-typescript-migration/references/webpack-v5-typescript.md` and follow its detailed guide for:
 - Loader strategy recommendation (babel-loader preset-typescript vs ts-loader vs esbuild-loader vs swc-loader)
 - resolve.extensions changes
 - Path alias sync with tsconfig
@@ -48,7 +48,7 @@ Use web search tools aggressively — check npmjs.com and GitHub for type status
 - Persistent cache configuration
 - Common pitfalls (require.context, HMR types, DefinePlugin, CSS modules, workers, externals)
 
-**If Vite**: Load `~/.agents/skills/js-to-typescript-migration/references/vite-typescript.md`
+**If Vite**: Load `.agents/skills/js-to-typescript-migration/references/vite-typescript.md`
 
 **If Rollup/esbuild/Parcel**: Analyze config and document needed changes.
 
@@ -66,7 +66,7 @@ Search the codebase for:
 
 ### Step 5: Generate the Report
 
-Load the template from `~/.agents/skills/js-to-typescript-migration/references/migration-report-template.md` and produce:
+Load the template from `.agents/skills/js-to-typescript-migration/references/migration-report-template.md` and produce:
 
 1. **`ts-migration-report/migration-report.md`** — full assessment
 2. **`ts-migration-report/dependency-audit.md`** — type coverage table
