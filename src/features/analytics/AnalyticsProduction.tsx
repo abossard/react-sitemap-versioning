@@ -1,4 +1,3 @@
-import './AnalyticsProduction.css';
 
 interface SummaryCard {
   label: string;

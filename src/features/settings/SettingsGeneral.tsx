@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import './SettingsGeneral.css';
 
 interface FormState {
   companyName: string;

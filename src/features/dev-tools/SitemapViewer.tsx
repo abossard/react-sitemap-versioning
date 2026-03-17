@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import sitemapConfig from '@/config/sitemap.json';
 import type { SitemapItem } from '@core/sitemap/types';
-import './SitemapViewer.css';
 
 export function SitemapViewer() {
   const items = sitemapConfig.items as unknown as SitemapItem[];

@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import './EquipmentStatusV1.css';
 
 interface Machine {
   id: string;

@@ -1,4 +1,3 @@
-import './AnalyticsQuality.css';
 
 interface QualityKPI {
   label: string;

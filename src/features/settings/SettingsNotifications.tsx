@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import './SettingsNotifications.css';
 
 interface NotificationPreferences {
   email: boolean;

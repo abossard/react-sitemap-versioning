@@ -3,17 +3,26 @@ import type { SitemapItem } from '@core/sitemap/types';
 import { VersionedComponentRenderer } from '@core/versioning/VersionedComponentRenderer';
 
 export function buildRoutes(items: SitemapItem[]): RouteObject[] {
-  return items.map((item) => {
-    const route: RouteObject = {
-      path: item.isIndex ? undefined : item.path || undefined,
-      index: item.isIndex ? true : undefined,
-      element: <VersionedComponentRenderer sitemapItem={item} />,
-    };
+  return items.flatMap((item) => {
+    const element = <VersionedComponentRenderer sitemapItem={item} />;
+    const children =
+      item.children && item.children.length > 0
+        ? buildRoutes(item.children)
+        : undefined;
 
-    if (item.children && item.children.length > 0) {
-      route.children = buildRoutes(item.children);
+    // If isIndex AND has a path, generate both an index route (default)
+    // and a named path route (for direct navigation like /dashboard)
+    if (item.isIndex && item.path) {
+      return [
+        { index: true, element } as RouteObject,
+        { path: item.path, element, children } as RouteObject,
+      ];
     }
 
-    return route;
+    if (item.isIndex) {
+      return [{ index: true, element, children } as RouteObject];
+    }
+
+    return [{ path: item.path || undefined, element, children } as RouteObject];
   });
 }

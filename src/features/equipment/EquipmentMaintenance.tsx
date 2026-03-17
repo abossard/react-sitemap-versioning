@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import './EquipmentMaintenance.css';
 
 interface MaintenanceItem {
   id: string;

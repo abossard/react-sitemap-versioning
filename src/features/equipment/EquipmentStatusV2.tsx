@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import './EquipmentStatusV2.css';
 
 interface MachineMetrics {
   id: string;

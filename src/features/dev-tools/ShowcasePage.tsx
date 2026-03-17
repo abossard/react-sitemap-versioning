@@ -1,7 +1,6 @@
 import { Suspense, type ReactNode } from 'react';
 import { getAllComponents } from '@core/registry/registry';
 import type { ComponentVersion } from '@core/sitemap/types';
-import './ShowcasePage.css';
 
 interface ShowcasePageProps {
   standalone?: boolean;
