@@ -1,0 +1,216 @@
+.equipment-maintenance {
+  padding: 24px;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+.maintenance-header {
+  margin-bottom: 32px;
+}
+
+.maintenance-header h1 {
+  font-size: 32px;
+  font-weight: 600;
+  margin: 0 0 8px 0;
+  color: #1a1a1a;
+}
+
+.maintenance-subtitle {
+  font-size: 14px;
+  color: #666;
+  margin: 0;
+}
+
+/* Sections */
+.upcoming-section,
+.history-section {
+  margin-bottom: 32px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.section-header h2 {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+  color: #1a1a1a;
+}
+
+.item-count {
+  display: inline-block;
+  background-color: #e8f4f8;
+  color: #0066cc;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Table */
+.maintenance-table {
+  background: white;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.table-header {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1.1fr 1.2fr 1fr;
+  gap: 16px;
+  background-color: #f9f9f9;
+  border-bottom: 2px solid #e0e0e0;
+  padding: 16px;
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #666;
+}
+
+.table-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.maintenance-row {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1.1fr 1.2fr 1fr;
+  gap: 16px;
+  align-items: center;
+  padding: 16px;
+  border-bottom: 1px solid #f0f0f0;
+  transition: background-color 0.2s ease;
+}
+
+.maintenance-row:hover {
+  background-color: #fafafa;
+}
+
+.maintenance-row:last-child {
+  border-bottom: none;
+}
+
+.row-cell {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+}
+
+.date-cell .date-value {
+  font-weight: 500;
+  color: #1a1a1a;
+}
+
+.machine-cell .machine-value {
+  font-weight: 500;
+  color: #1a1a1a;
+}
+
+.type-cell {
+  justify-content: flex-start;
+}
+
+.type-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.type-preventive {
+  background-color: #d1fae5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+}
+
+.type-corrective {
+  background-color: #fee2e2;
+  color: #7f1d1d;
+  border: 1px solid #fecaca;
+}
+
+.type-calibration {
+  background-color: #dbeafe;
+  color: #0c2340;
+  border: 1px solid #bfdbfe;
+}
+
+.technician-cell .technician-value {
+  font-weight: 500;
+  color: #1a1a1a;
+}
+
+.duration-cell .duration-value {
+  color: #666;
+  font-weight: 500;
+}
+
+/* History Table Styling */
+.history-table {
+  opacity: 0.9;
+}
+
+.history-table .maintenance-row {
+  opacity: 0.85;
+}
+
+.history-table .maintenance-row:hover {
+  opacity: 1;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .table-header,
+  .maintenance-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .table-header .type-header,
+  .table-header .duration-header,
+  .maintenance-row .type-cell,
+  .maintenance-row .duration-cell {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .maintenance-table {
+    display: none;
+  }
+
+  .maintenance-row {
+    display: block !important;
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    padding: 16px !important;
+    border-bottom: none !important;
+  }
+
+  .row-cell {
+    display: flex !important;
+    justify-content: space-between !important;
+    margin-bottom: 8px !important;
+    font-size: 13px !important;
+  }
+
+  .row-cell::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #666;
+    min-width: 80px;
+  }
+}

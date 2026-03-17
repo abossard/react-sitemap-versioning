@@ -1,0 +1,138 @@
+{
+  "appTitle": "Industrio",
+  "appDescription": "Industrial Manufacturing Support Platform",
+  "items": [
+    {
+      "id": "dashboard",
+      "label": "Dashboard",
+      "path": "dashboard",
+      "icon": "📊",
+      "componentId": "dashboard",
+      "versions": ["v1", "v2"],
+      "defaultVersion": "v1",
+      "v2Roles": ["developer"],
+      "isIndex": true
+    },
+    {
+      "id": "support",
+      "label": "Support Cases",
+      "path": "support",
+      "icon": "🎫",
+      "componentId": "support-layout",
+      "children": [
+        {
+          "id": "support-active",
+          "label": "Active Cases",
+          "path": "",
+          "componentId": "support-active",
+          "versions": ["v1", "v2"],
+          "v2Roles": ["developer"],
+          "isIndex": true
+        },
+        {
+          "id": "support-history",
+          "label": "Case History",
+          "path": "history",
+          "componentId": "support-history"
+        },
+        {
+          "id": "support-new",
+          "label": "New Case",
+          "path": "new",
+          "componentId": "support-new"
+        }
+      ]
+    },
+    {
+      "id": "equipment",
+      "label": "Equipment",
+      "path": "equipment",
+      "icon": "⚙️",
+      "componentId": "equipment-layout",
+      "children": [
+        {
+          "id": "equipment-status",
+          "label": "Machine Status",
+          "path": "",
+          "componentId": "equipment-status",
+          "versions": ["v1", "v2"],
+          "v2Roles": ["developer"],
+          "isIndex": true
+        },
+        {
+          "id": "equipment-maintenance",
+          "label": "Maintenance",
+          "path": "maintenance",
+          "componentId": "equipment-maintenance"
+        }
+      ]
+    },
+    {
+      "id": "analytics",
+      "label": "Analytics",
+      "path": "analytics",
+      "icon": "📈",
+      "componentId": "analytics-layout",
+      "children": [
+        {
+          "id": "analytics-production",
+          "label": "Production",
+          "path": "",
+          "componentId": "analytics-production",
+          "isIndex": true
+        },
+        {
+          "id": "analytics-quality",
+          "label": "Quality",
+          "path": "quality",
+          "componentId": "analytics-quality"
+        }
+      ]
+    },
+    {
+      "id": "settings",
+      "label": "Settings",
+      "path": "settings",
+      "icon": "⚡",
+      "componentId": "settings-layout",
+      "children": [
+        {
+          "id": "settings-general",
+          "label": "General",
+          "path": "",
+          "componentId": "settings-general",
+          "isIndex": true
+        },
+        {
+          "id": "settings-notifications",
+          "label": "Notifications",
+          "path": "notifications",
+          "componentId": "settings-notifications"
+        }
+      ]
+    },
+    {
+      "id": "dev-tools",
+      "label": "Dev Tools",
+      "path": "dev",
+      "icon": "🛠️",
+      "componentId": "dev-tools-layout",
+      "visibleTo": ["developer", "admin"],
+      "children": [
+        {
+          "id": "showcase",
+          "label": "Component Showcase",
+          "path": "",
+          "componentId": "showcase",
+          "isIndex": true
+        },
+        {
+          "id": "sitemap-viewer",
+          "label": "Sitemap Viewer",
+          "path": "sitemap",
+          "componentId": "sitemap-viewer"
+        }
+      ]
+    }
+  ]
+}
