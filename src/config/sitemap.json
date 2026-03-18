@@ -112,6 +112,28 @@
       ]
     },
     {
+      "id": "composition-patterns",
+      "label": "Composition Patterns",
+      "path": "composition",
+      "icon": "🧩",
+      "componentId": "composition-layout",
+      "children": [
+        {
+          "id": "composition-before",
+          "label": "❌ Before (Monolithic)",
+          "path": "",
+          "componentId": "composition-before",
+          "isIndex": true
+        },
+        {
+          "id": "composition-after",
+          "label": "✅ After (Composable)",
+          "path": "after",
+          "componentId": "composition-after"
+        }
+      ]
+    },
+    {
       "id": "dev-tools",
       "label": "Dev Tools",
       "path": "dev",

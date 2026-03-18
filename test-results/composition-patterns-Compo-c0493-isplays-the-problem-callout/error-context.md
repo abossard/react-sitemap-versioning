@@ -1,0 +1,177 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - complementary [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e6]:
+        - generic [ref=e7]: ⚡
+        - generic [ref=e8]: Industrio
+      - button "←" [ref=e9] [cursor=pointer]
+    - navigation [ref=e10]:
+      - link "📊 Dashboard" [ref=e11] [cursor=pointer]:
+        - /url: /dashboard
+        - generic [ref=e12]: 📊
+        - generic [ref=e13]: Dashboard
+      - link "🎫 Support Cases" [ref=e14] [cursor=pointer]:
+        - /url: /support
+        - generic [ref=e15]: 🎫
+        - generic [ref=e16]: Support Cases
+      - link "⚙️ Equipment" [ref=e17] [cursor=pointer]:
+        - /url: /equipment
+        - generic [ref=e18]: ⚙️
+        - generic [ref=e19]: Equipment
+      - link "📈 Analytics" [ref=e20] [cursor=pointer]:
+        - /url: /analytics
+        - generic [ref=e21]: 📈
+        - generic [ref=e22]: Analytics
+      - link "⚡ Settings" [ref=e23] [cursor=pointer]:
+        - /url: /settings
+        - generic [ref=e24]: ⚡
+        - generic [ref=e25]: Settings
+      - link "🧩 Composition Patterns" [ref=e26] [cursor=pointer]:
+        - /url: /composition
+        - generic [ref=e27]: 🧩
+        - generic [ref=e28]: Composition Patterns
+    - generic [ref=e29]:
+      - generic [ref=e30]:
+        - generic [ref=e31]: A
+        - generic [ref=e32]:
+          - generic [ref=e33]: Alex Müller
+          - generic [ref=e34]: Industrio Manufacturing AG
+      - generic [ref=e35]:
+        - generic [ref=e36]: "View as:"
+        - combobox [ref=e37] [cursor=pointer]:
+          - option "👤 Normal User" [selected]
+          - option "👩‍💻 Developer"
+          - option "🔑 Admin"
+  - generic [ref=e38]:
+    - banner [ref=e39]:
+      - generic [ref=e41]: Composition Patterns
+    - generic [ref=e44]:
+      - tablist [ref=e45]:
+        - tab "❌ Before (Monolithic)" [ref=e46] [cursor=pointer]
+        - tab "✅ After (Composable)" [ref=e47] [cursor=pointer]
+      - tabpanel [ref=e48]:
+        - generic [ref=e49]:
+          - generic [ref=e50]:
+            - 'heading "❌ Before: Monolithic Global Function" [level=1] [ref=e51]'
+            - paragraph [ref=e52]:
+              - text: One large
+              - code [ref=e53]: processProductionData()
+              - text: function that mixes data, calculations, and actions. Every consumer must take all or nothing.
+          - generic [ref=e54]:
+            - heading "🔍 What's Wrong Here?" [level=3] [ref=e55]
+            - paragraph [ref=e56]:
+              - text: The function
+              - code [ref=e57]: processProductionData()
+              - text: does
+              - strong [ref=e58]: everything
+              - text: ": computes OEE metrics, determines alert thresholds, formats display strings, generates role-specific alerts, and produces summaries. If you only need the raw OEE number, you still pay for all the rest. Every change forces retesting"
+              - emphasis [ref=e59]: all
+              - text: consumers.
+            - generic [ref=e60]:
+              - generic [ref=e61]: "📦 DATA: Raw production line records"
+              - generic [ref=e62]: "🧮 CALCULATION: OEE = availability × performance × quality"
+              - generic [ref=e63]: "⚡ ACTION: Generate role-based alerts, format strings, produce summary"
+              - generic [ref=e64]: 🔀 ALL MIXED in one function — cannot reuse parts independently
+          - generic [ref=e65]:
+            - heading "Production Summary" [level=2] [ref=e66]
+            - paragraph [ref=e67]: "3/5 lines performing well · Overall OEE: 63.0%"
+          - generic [ref=e68]:
+            - generic [ref=e69]:
+              - generic [ref=e70]: 9,847
+              - generic [ref=e71]: Total Output
+            - generic [ref=e72]:
+              - generic [ref=e73]: 63.0%
+              - generic [ref=e74]: Overall OEE
+            - generic [ref=e75]:
+              - generic [ref=e76]: 79.4%
+              - generic [ref=e77]: Quality Rate
+            - generic [ref=e78]:
+              - generic [ref=e79]: 71.9%
+              - generic [ref=e80]: Availability
+          - generic [ref=e81]:
+            - heading "Production Line Details" [level=2] [ref=e82]
+            - table [ref=e83]:
+              - rowgroup [ref=e84]:
+                - row "Line OEE Availability Performance Quality Status" [ref=e85]:
+                  - columnheader "Line" [ref=e86]
+                  - columnheader "OEE" [ref=e87]
+                  - columnheader "Availability" [ref=e88]
+                  - columnheader "Performance" [ref=e89]
+                  - columnheader "Quality" [ref=e90]
+                  - columnheader "Status" [ref=e91]
+              - rowgroup [ref=e92]:
+                - row "Line 1 81.9% 90.6% 90.8% 99.5% excellent" [ref=e93]:
+                  - cell "Line 1" [ref=e94]
+                  - cell "81.9%" [ref=e95]
+                  - cell "90.6%" [ref=e96]
+                  - cell "90.8%" [ref=e97]
+                  - cell "99.5%" [ref=e98]
+                  - cell "excellent" [ref=e99]:
+                    - generic [ref=e100]: excellent
+                - row "Line 2 92.1% 95.8% 96.4% 99.7% excellent" [ref=e101]:
+                  - cell "Line 2" [ref=e102]
+                  - cell "92.1%" [ref=e103]
+                  - cell "95.8%" [ref=e104]
+                  - cell "96.4%" [ref=e105]
+                  - cell "99.7%" [ref=e106]
+                  - cell "excellent" [ref=e107]:
+                    - generic [ref=e108]: excellent
+                - row "Line 3 0.0% 0.0% 0.0% 0.0% critical" [ref=e109]:
+                  - cell "Line 3" [ref=e110]
+                  - cell "0.0%" [ref=e111]
+                  - cell "0.0%" [ref=e112]
+                  - cell "0.0%" [ref=e113]
+                  - cell "0.0%" [ref=e114]
+                  - cell "critical" [ref=e115]:
+                    - generic [ref=e116]: critical
+                - row "Line 4 104.3% 97.9% 106.6% 99.9% excellent" [ref=e117]:
+                  - cell "Line 4" [ref=e118]
+                  - cell "104.3%" [ref=e119]
+                  - cell "97.9%" [ref=e120]
+                  - cell "106.6%" [ref=e121]
+                  - cell "99.9%" [ref=e122]
+                  - cell "excellent" [ref=e123]:
+                    - generic [ref=e124]: excellent
+                - row "Line 5 36.7% 75.0% 50.0% 97.8% warning" [ref=e125]:
+                  - cell "Line 5" [ref=e126]
+                  - cell "36.7%" [ref=e127]
+                  - cell "75.0%" [ref=e128]
+                  - cell "50.0%" [ref=e129]
+                  - cell "97.8%" [ref=e130]
+                  - cell "warning" [ref=e131]:
+                    - generic [ref=e132]: warning
+          - generic [ref=e133]:
+            - heading "Alerts (4)" [level=2] [ref=e134]
+            - list [ref=e135]:
+              - listitem [ref=e136]: 🚨 Line 3 OEE critically low at 0.0%
+              - listitem [ref=e137]: ⏱️ Line 3 has 480min downtime
+              - listitem [ref=e138]: ⚠️ Line 3 quality below 95% at 0.0%
+              - listitem [ref=e139]: ⏱️ Line 5 has 120min downtime
+          - generic [ref=e140]:
+            - heading "📖 Grokking Simplicity — The Problem" [level=3] [ref=e141]
+            - paragraph [ref=e142]:
+              - text: Eric Normand's
+              - emphasis [ref=e143]: Grokking Simplicity
+              - text: "classifies code into three categories:"
+            - list [ref=e144]:
+              - listitem [ref=e145]:
+                - strong [ref=e146]: "Data:"
+                - text: Inert facts (production line records, thresholds)
+              - listitem [ref=e147]:
+                - strong [ref=e148]: "Calculations:"
+                - text: Pure functions — same input → same output, no side effects (OEE math)
+              - listitem [ref=e149]:
+                - strong [ref=e150]: "Actions:"
+                - text: Functions that depend on
+                - emphasis [ref=e151]: when
+                - text: or
+                - emphasis [ref=e152]: how often
+                - text: they run (alerts, state mutations, role checks)
+            - paragraph [ref=e153]:
+              - text: When these are mixed in a single function, every change to one concern forces retesting of all the others. The function grows in value but every addition makes further changes
+              - strong [ref=e154]: more expensive
+              - text: .
+```

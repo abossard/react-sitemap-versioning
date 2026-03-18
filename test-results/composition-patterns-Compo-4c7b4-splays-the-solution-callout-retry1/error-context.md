@@ -1,0 +1,215 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - complementary [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e6]:
+        - generic [ref=e7]: ⚡
+        - generic [ref=e8]: Industrio
+      - button "←" [ref=e9] [cursor=pointer]
+    - navigation [ref=e10]:
+      - link "📊 Dashboard" [ref=e11] [cursor=pointer]:
+        - /url: /dashboard
+        - generic [ref=e12]: 📊
+        - generic [ref=e13]: Dashboard
+      - link "🎫 Support Cases" [ref=e14] [cursor=pointer]:
+        - /url: /support
+        - generic [ref=e15]: 🎫
+        - generic [ref=e16]: Support Cases
+      - link "⚙️ Equipment" [ref=e17] [cursor=pointer]:
+        - /url: /equipment
+        - generic [ref=e18]: ⚙️
+        - generic [ref=e19]: Equipment
+      - link "📈 Analytics" [ref=e20] [cursor=pointer]:
+        - /url: /analytics
+        - generic [ref=e21]: 📈
+        - generic [ref=e22]: Analytics
+      - link "⚡ Settings" [ref=e23] [cursor=pointer]:
+        - /url: /settings
+        - generic [ref=e24]: ⚡
+        - generic [ref=e25]: Settings
+      - link "🧩 Composition Patterns" [ref=e26] [cursor=pointer]:
+        - /url: /composition
+        - generic [ref=e27]: 🧩
+        - generic [ref=e28]: Composition Patterns
+    - generic [ref=e29]:
+      - generic [ref=e30]:
+        - generic [ref=e31]: A
+        - generic [ref=e32]:
+          - generic [ref=e33]: Alex Müller
+          - generic [ref=e34]: Industrio Manufacturing AG
+      - generic [ref=e35]:
+        - generic [ref=e36]: "View as:"
+        - combobox [ref=e37] [cursor=pointer]:
+          - option "👤 Normal User" [selected]
+          - option "👩‍💻 Developer"
+          - option "🔑 Admin"
+  - generic [ref=e38]:
+    - banner [ref=e39]:
+      - generic [ref=e41]:
+        - text: Composition Patterns
+        - generic [ref=e42]: / ✅ After (Composable)
+    - generic [ref=e45]:
+      - tablist [ref=e46]:
+        - tab "❌ Before (Monolithic)" [ref=e47] [cursor=pointer]
+        - tab "✅ After (Composable)" [ref=e48] [cursor=pointer]
+      - tabpanel [ref=e49]:
+        - generic [ref=e50]:
+          - generic [ref=e51]:
+            - 'heading "✅ After: Composable Primitives" [level=1] [ref=e52]'
+            - paragraph [ref=e53]: Data, calculations, and actions are separated. Components import only what they need and compose their own behavior from small, testable primitives.
+          - generic [ref=e54]:
+            - heading "🎯 What's Better Here?" [level=3] [ref=e55]
+            - paragraph [ref=e56]:
+              - text: Instead of one monolithic function, we have
+              - strong [ref=e57]: composable primitives
+              - text: ":"
+            - generic [ref=e58]:
+              - generic [ref=e59]:
+                - text: "📦 DATA:"
+                - code [ref=e60]: ProductionLine
+                - text: ","
+                - code [ref=e61]: SAMPLE_LINES
+                - text: ","
+                - code [ref=e62]: DEFAULT_THRESHOLDS
+              - generic [ref=e63]:
+                - text: "🧮 CALC:"
+                - code [ref=e64]: calcAvailability()
+                - text: ","
+                - code [ref=e65]: calcPerformance()
+                - text: ","
+                - code [ref=e66]: calcQuality()
+                - text: ","
+                - code [ref=e67]: calcOEE()
+                - text: ","
+                - code [ref=e68]: calcLineMetrics()
+                - text: ","
+                - code [ref=e69]: calcAggregateMetrics()
+              - generic [ref=e70]:
+                - text: "⚡ ACTION:"
+                - code [ref=e71]: generateLineAlerts()
+                - text: ","
+                - code [ref=e72]: generateAdminAlerts()
+                - text: ","
+                - code [ref=e73]: formatSummary()
+              - generic [ref=e74]: 🔧 Each component composes only what it needs — not all or nothing
+          - generic [ref=e75]:
+            - heading "📐 Stratified Design (Grokking Simplicity)" [level=3] [ref=e76]
+            - generic [ref=e77]:
+              - generic [ref=e78]:
+                - generic [ref=e79]: ⚡ ACTIONS
+                - generic [ref=e80]: generateLineAlerts() · generateAdminAlerts() · formatSummary()
+                - generic [ref=e81]: Depend on context (role, time, I/O)
+              - generic [ref=e82]: ↑ composes from ↑
+              - generic [ref=e83]:
+                - generic [ref=e84]: 🧮 CALCULATIONS
+                - generic [ref=e85]: calcOEE() · calcLineMetrics() · classifyStatus() · calcAggregateMetrics()
+                - generic [ref=e86]: "Pure: same input → same output, zero side effects"
+              - generic [ref=e87]: ↑ operates on ↑
+              - generic [ref=e88]:
+                - generic [ref=e89]: 📦 DATA
+                - generic [ref=e90]: ProductionLine · OEEMetrics · StatusThresholds · SAMPLE_LINES
+                - generic [ref=e91]: Inert facts — just "is", cannot be executed
+          - generic [ref=e92]:
+            - heading "Production Summary" [level=2] [ref=e93]
+            - paragraph [ref=e94]: "3/5 lines performing well · Overall OEE: 63.0%"
+          - generic [ref=e95]:
+            - generic [ref=e96]:
+              - generic [ref=e97]: 9,847
+              - generic [ref=e98]: Total Output
+            - generic [ref=e99]:
+              - generic [ref=e100]: 63.0%
+              - generic [ref=e101]: Overall OEE
+            - generic [ref=e102]:
+              - generic [ref=e103]: 79.4%
+              - generic [ref=e104]: Quality Rate
+            - generic [ref=e105]:
+              - generic [ref=e106]: 71.9%
+              - generic [ref=e107]: Availability
+          - generic [ref=e108]:
+            - heading "Production Line Details" [level=2] [ref=e109]
+            - table [ref=e110]:
+              - rowgroup [ref=e111]:
+                - row "Line OEE Availability Performance Quality Status" [ref=e112]:
+                  - columnheader "Line" [ref=e113]
+                  - columnheader "OEE" [ref=e114]
+                  - columnheader "Availability" [ref=e115]
+                  - columnheader "Performance" [ref=e116]
+                  - columnheader "Quality" [ref=e117]
+                  - columnheader "Status" [ref=e118]
+              - rowgroup [ref=e119]:
+                - row "Line 1 81.9% 90.6% 90.8% 99.5% excellent" [ref=e120]:
+                  - cell "Line 1" [ref=e121]
+                  - cell "81.9%" [ref=e122]
+                  - cell "90.6%" [ref=e123]
+                  - cell "90.8%" [ref=e124]
+                  - cell "99.5%" [ref=e125]
+                  - cell "excellent" [ref=e126]:
+                    - generic [ref=e127]: excellent
+                - row "Line 2 92.1% 95.8% 96.4% 99.7% excellent" [ref=e128]:
+                  - cell "Line 2" [ref=e129]
+                  - cell "92.1%" [ref=e130]
+                  - cell "95.8%" [ref=e131]
+                  - cell "96.4%" [ref=e132]
+                  - cell "99.7%" [ref=e133]
+                  - cell "excellent" [ref=e134]:
+                    - generic [ref=e135]: excellent
+                - row "Line 3 0.0% 0.0% 0.0% 0.0% critical" [ref=e136]:
+                  - cell "Line 3" [ref=e137]
+                  - cell "0.0%" [ref=e138]
+                  - cell "0.0%" [ref=e139]
+                  - cell "0.0%" [ref=e140]
+                  - cell "0.0%" [ref=e141]
+                  - cell "critical" [ref=e142]:
+                    - generic [ref=e143]: critical
+                - row "Line 4 104.3% 97.9% 106.6% 99.9% excellent" [ref=e144]:
+                  - cell "Line 4" [ref=e145]
+                  - cell "104.3%" [ref=e146]
+                  - cell "97.9%" [ref=e147]
+                  - cell "106.6%" [ref=e148]
+                  - cell "99.9%" [ref=e149]
+                  - cell "excellent" [ref=e150]:
+                    - generic [ref=e151]: excellent
+                - row "Line 5 36.7% 75.0% 50.0% 97.8% warning" [ref=e152]:
+                  - cell "Line 5" [ref=e153]
+                  - cell "36.7%" [ref=e154]
+                  - cell "75.0%" [ref=e155]
+                  - cell "50.0%" [ref=e156]
+                  - cell "97.8%" [ref=e157]
+                  - cell "warning" [ref=e158]:
+                    - generic [ref=e159]: warning
+          - generic [ref=e160]:
+            - heading "Alerts (4)" [level=2] [ref=e161]
+            - list [ref=e162]:
+              - listitem [ref=e163]: 🚨 Line 3 OEE critically low at 0.0%
+              - listitem [ref=e164]: ⚠️ Line 3 has 480min downtime
+              - listitem [ref=e165]: ⚠️ Line 3 quality below 95% at 0.0%
+              - listitem [ref=e166]: ⚠️ Line 5 has 120min downtime
+          - generic [ref=e167]:
+            - heading "📖 Grokking Simplicity — The Solution" [level=3] [ref=e168]
+            - paragraph [ref=e169]:
+              - text: Following
+              - emphasis [ref=e170]: Grokking Simplicity
+              - text: "'s key principles:"
+            - list [ref=e171]:
+              - listitem [ref=e172]:
+                - strong [ref=e173]: "Separate calculations from actions:"
+                - text: Pure functions like
+                - code [ref=e174]: calcOEE()
+                - text: can be tested with simple assertions — no mocking needed.
+              - listitem [ref=e175]:
+                - strong [ref=e176]: "Stratified design:"
+                - text: Higher layers (actions) depend on lower layers (calculations → data), never the reverse.
+              - listitem [ref=e177]:
+                - strong [ref=e178]: "Composition over inheritance:"
+                - text: Components don't inherit from a base class. They compose behavior by selecting which primitives to import.
+              - listitem [ref=e179]:
+                - strong [ref=e180]: "Minimal coupling:"
+                - text: A dashboard widget that only shows OEE numbers imports
+                - code [ref=e181]: calcLineMetrics()
+                - text: — no alert logic, no role checks come along.
+              - listitem [ref=e182]:
+                - strong [ref=e183]: "Growing without breaking:"
+                - text: Adding new calculations (e.g., shift-level OEE) means adding new pure functions, not making the monolithic function bigger.
+```
