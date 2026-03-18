@@ -2173,3 +2173,239 @@ body {
   color: var(--color-text-secondary);
   font-family: var(--font-mono);
 }
+
+/* ============================================================
+   Composition Patterns Feature
+   ============================================================ */
+
+.composition-layout {
+  padding: 0;
+}
+
+.composition-example {
+  max-width: 1200px;
+}
+
+.example-header {
+  margin-bottom: 1.5rem;
+  padding: 1.5rem;
+  border-radius: var(--radius-lg);
+}
+
+.example-header h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+}
+
+.example-header--before {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(239, 68, 68, 0.05));
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.example-header--after {
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.1), rgba(34, 197, 94, 0.05));
+  border: 1px solid rgba(34, 197, 94, 0.2);
+}
+
+.example-subtitle {
+  color: var(--color-text-secondary);
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.example-subtitle code {
+  background: var(--color-surface-2);
+  padding: 0.15em 0.4em;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+}
+
+/* Grokking Simplicity callouts */
+.grokking-callout {
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--radius);
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
+.grokking-callout h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1.1rem;
+}
+
+.grokking-callout p {
+  margin: 0 0 0.75rem;
+  color: var(--color-text-secondary);
+}
+
+.grokking-callout ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.5rem;
+  color: var(--color-text-secondary);
+}
+
+.grokking-callout li {
+  margin-bottom: 0.4rem;
+}
+
+.grokking-callout code {
+  background: var(--color-surface-2);
+  padding: 0.15em 0.4em;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  color: var(--color-primary);
+}
+
+.grokking-callout--problem {
+  background: rgba(239, 68, 68, 0.06);
+  border: 1px solid rgba(239, 68, 68, 0.15);
+}
+
+.grokking-callout--solution {
+  background: rgba(34, 197, 94, 0.06);
+  border: 1px solid rgba(34, 197, 94, 0.15);
+}
+
+.grokking-callout--info {
+  background: rgba(59, 130, 246, 0.06);
+  border: 1px solid rgba(59, 130, 246, 0.15);
+}
+
+.grokking-callout--diagram {
+  background: rgba(139, 92, 246, 0.06);
+  border: 1px solid rgba(139, 92, 246, 0.15);
+}
+
+/* Code anatomy labels */
+.code-anatomy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.anatomy-item {
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-family: var(--font-mono);
+}
+
+.anatomy-item code {
+  font-weight: 600;
+}
+
+.anatomy-item--data {
+  background: rgba(6, 182, 212, 0.1);
+  border-left: 3px solid var(--color-info);
+  color: var(--color-info);
+}
+
+.anatomy-item--calc {
+  background: rgba(139, 92, 246, 0.1);
+  border-left: 3px solid var(--color-purple);
+  color: var(--color-purple);
+}
+
+.anatomy-item--action {
+  background: rgba(245, 158, 11, 0.1);
+  border-left: 3px solid var(--color-warning);
+  color: var(--color-warning);
+}
+
+.anatomy-item--mixed {
+  background: rgba(239, 68, 68, 0.1);
+  border-left: 3px solid var(--color-danger);
+  color: var(--color-danger);
+}
+
+.anatomy-item--composed {
+  background: rgba(34, 197, 94, 0.1);
+  border-left: 3px solid var(--color-success);
+  color: var(--color-success);
+}
+
+/* Stratified design diagram */
+.stratified-diagram {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: 0.75rem;
+}
+
+.stratum {
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  text-align: center;
+}
+
+.stratum-label {
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 0.25rem;
+}
+
+.stratum-items {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 0.25rem;
+}
+
+.stratum-desc {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+.stratum--action {
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+}
+
+.stratum--calc {
+  background: rgba(139, 92, 246, 0.12);
+  border: 1px solid rgba(139, 92, 246, 0.25);
+}
+
+.stratum--data {
+  background: rgba(6, 182, 212, 0.12);
+  border: 1px solid rgba(6, 182, 212, 0.25);
+}
+
+.stratum-arrow {
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  padding: 0.15rem 0;
+}
+
+/* Production summary */
+.production-summary {
+  margin-bottom: 1.5rem;
+}
+
+.production-summary h2 {
+  margin: 0 0 0.5rem;
+}
+
+.summary-text {
+  color: var(--color-text-secondary);
+  font-size: 0.95rem;
+}
+
+/* Alert severity variants */
+.alert-severity--critical {
+  border-left: 3px solid var(--color-danger);
+}
+
+.alert-severity--warning {
+  border-left: 3px solid var(--color-warning);
+}
+
+.alert-severity--info {
+  border-left: 3px solid var(--color-info);
+}
