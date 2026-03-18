@@ -1,218 +1,159 @@
 /**
- * ✅ AFTER: Composable Architecture — Grokking Simplicity in Practice
+ * ✅ AFTER: Component composes its own functions directly from primitives.
  *
- * This component demonstrates the refactored approach:
- * - DATA is defined once in production-primitives.ts (types, constants)
- * - CALCULATIONS are pure functions imported individually
- * - ACTIONS compose calculations with context (role, thresholds)
- * - This component picks ONLY the pieces it needs
- *
- * Benefits:
- * - Each calculation can be tested independently with simple assertions
- * - A component that only needs OEE numbers doesn't pull in alert logic
- * - Adding new features (e.g., shift-level OEE) means adding new calculations,
- *   not growing the monolithic function
- * - Role-specific logic is isolated — changing admin alerts doesn't affect user views
+ * Instead of one monolithic processProductionData(), the component imports
+ * small pure functions and composes exactly what it needs at the top level.
+ * A different component could compose a completely different set of functions
+ * from the same primitives — no shared "god function" needed.
  */
 
 import { useAppStore } from '@core/store/app-store';
-
-// ── Import ONLY what this component needs from the primitives ─────────
 import {
-  // 📦 Data
-  SAMPLE_LINES,
-  DEFAULT_THRESHOLDS,
-  // 🧮 Calculations (pure functions)
-  calcLineMetrics,
-  calcAggregateMetrics,
-  calcTotalOutput,
-  classifyStatus,
-  // ⚡ Actions (context-dependent)
-  generateLineAlerts,
-  generateAdminAlerts,
-  formatSummary,
+  type ProductionLine, type OEEMetrics, type HealthStatus, type Alert,
+  LINES, calcLineMetrics, calcAggregate, classifyHealth, alertsForLine, adminAlerts,
 } from './production-primitives';
+
+// ── COMPOSED AT BOOTSTRAP: this component builds its own functions ───
+// Each is a direct composition of primitives. No indirection, no wrapper layer.
+
+const THRESHOLDS = { critical: 30, warning: 60, good: 80 };
+
+/** Compose: line → full view-model for a table row */
+const toLineRow = (line: ProductionLine) => {
+  const metrics = calcLineMetrics(line);
+  const status = classifyHealth(metrics.oee, THRESHOLDS);
+  return { line, metrics, status };
+};
+
+/** Compose: line → alerts (base operational alerts only) */
+const toAlerts = (line: ProductionLine, metrics: OEEMetrics): Alert[] =>
+  alertsForLine(line, metrics, THRESHOLDS);
+
+/** Compose: line → admin-only alerts (separate concern, separate function) */
+const toAdminAlerts = (line: ProductionLine): Alert[] =>
+  adminAlerts(line);
+
+/** Compose: rows → aggregate KPIs */
+const aggregateFrom = (rows: { metrics: OEEMetrics }[]) =>
+  calcAggregate(rows.map((r) => r.metrics));
+
+/** Compose: rows → count of healthy lines */
+const countHealthy = (rows: { status: HealthStatus }[]) =>
+  rows.filter((r) => r.status === 'excellent' || r.status === 'good').length;
+
+
+// ── COMPONENT ───────────────────────────────────────────────────────
 
 export function ComposableAfter() {
   const userRole = useAppStore((s) => s.user.role);
-  const thresholds = DEFAULT_THRESHOLDS;
 
-  // ── 🧮 CALCULATIONS: Pure, testable, composable ──────────────────
-  const lineMetrics = SAMPLE_LINES.map((line) => ({
-    line,
-    metrics: calcLineMetrics(line),                          // pure
-    status: classifyStatus(calcLineMetrics(line).oee, thresholds), // pure
-  }));
+  // Use the composed functions — each one is a direct combination of primitives
+  const rows = LINES.map(toLineRow);
+  const agg = aggregateFrom(rows);
+  const totalOutput = LINES.reduce((s, l) => s + l.output, 0);
+  const healthy = countHealthy(rows);
 
-  const aggregateMetrics = calcAggregateMetrics(lineMetrics.map((lm) => lm.metrics));
-  const totalOutput = calcTotalOutput(SAMPLE_LINES);
-
-  // ── ⚡ ACTIONS: Compose alerts from calculation results ───────────
-  const alerts = lineMetrics.flatMap(({ line, metrics }) => {
-    const baseAlerts = generateLineAlerts(line, metrics, thresholds);
-    const adminAlerts = userRole === 'admin' ? generateAdminAlerts(line) : [];
-    return [...baseAlerts, ...adminAlerts];
-  });
-
-  const summary = formatSummary(SAMPLE_LINES, thresholds, aggregateMetrics.oee);
+  // Compose alerts: base alerts + conditionally admin alerts
+  const alerts = rows.flatMap(({ line, metrics }) => [
+    ...toAlerts(line, metrics),
+    ...(userRole === 'admin' ? toAdminAlerts(line) : []),
+  ]);
 
   return (
     <div className="composition-example">
       <div className="example-header example-header--after">
         <h1>✅ After: Composable Primitives</h1>
         <p className="example-subtitle">
-          Data, calculations, and actions are separated. Components import only what they need
-          and compose their own behavior from small, testable primitives.
+          The component directly composes its functions from small primitives.
+          A different component could compose a completely different set from the same building blocks.
         </p>
       </div>
 
-      {/* Solution callout */}
-      <div className="grokking-callout grokking-callout--solution">
-        <h3>🎯 What's Better Here?</h3>
-        <p>
-          Instead of one monolithic function, we have <strong>composable primitives</strong>:
-        </p>
-        <div className="code-anatomy">
-          <div className="anatomy-item anatomy-item--data">
-            📦 DATA: <code>ProductionLine</code>, <code>SAMPLE_LINES</code>, <code>DEFAULT_THRESHOLDS</code>
-          </div>
-          <div className="anatomy-item anatomy-item--calc">
-            🧮 CALC: <code>calcAvailability()</code>, <code>calcPerformance()</code>, <code>calcQuality()</code>,
-            <code>calcOEE()</code>, <code>calcLineMetrics()</code>, <code>calcAggregateMetrics()</code>
-          </div>
-          <div className="anatomy-item anatomy-item--action">
-            ⚡ ACTION: <code>generateLineAlerts()</code>, <code>generateAdminAlerts()</code>, <code>formatSummary()</code>
-          </div>
-          <div className="anatomy-item anatomy-item--composed">
-            🔧 Each component composes only what it needs — not all or nothing
-          </div>
-        </div>
-      </div>
-
-      {/* Composition diagram */}
-      <div className="grokking-callout grokking-callout--diagram">
-        <h3>📐 Stratified Design (Grokking Simplicity)</h3>
-        <div className="stratified-diagram">
-          <div className="stratum stratum--action">
-            <div className="stratum-label">⚡ ACTIONS</div>
-            <div className="stratum-items">generateLineAlerts() · generateAdminAlerts() · formatSummary()</div>
-            <div className="stratum-desc">Depend on context (role, time, I/O)</div>
-          </div>
-          <div className="stratum-arrow">↑ composes from ↑</div>
-          <div className="stratum stratum--calc">
-            <div className="stratum-label">🧮 CALCULATIONS</div>
-            <div className="stratum-items">calcOEE() · calcLineMetrics() · classifyStatus() · calcAggregateMetrics()</div>
-            <div className="stratum-desc">Pure: same input → same output, zero side effects</div>
-          </div>
-          <div className="stratum-arrow">↑ operates on ↑</div>
-          <div className="stratum stratum--data">
-            <div className="stratum-label">📦 DATA</div>
-            <div className="stratum-items">ProductionLine · OEEMetrics · StatusThresholds · SAMPLE_LINES</div>
-            <div className="stratum-desc">Inert facts — just "is", cannot be executed</div>
-          </div>
-        </div>
-      </div>
-
-      {/* Results display — same output, cleaner code */}
       <div className="production-summary" data-testid="composable-summary">
         <h2>Production Summary</h2>
-        <p className="summary-text">{summary}</p>
+        <p className="summary-text">
+          {healthy}/{LINES.length} lines performing well · Overall OEE: {agg.oee.toFixed(1)}%
+        </p>
       </div>
 
       <div className="kpi-grid">
-        <div className="kpi-card card">
-          <div className="kpi-value" data-testid="composable-total-output">{totalOutput.toLocaleString()}</div>
-          <div className="kpi-label">Total Output</div>
-        </div>
-        <div className="kpi-card card">
-          <div className="kpi-value" data-testid="composable-oee">{aggregateMetrics.oee.toFixed(1)}%</div>
-          <div className="kpi-label">Overall OEE</div>
-        </div>
-        <div className="kpi-card card">
-          <div className="kpi-value" data-testid="composable-quality">{aggregateMetrics.quality.toFixed(1)}%</div>
-          <div className="kpi-label">Quality Rate</div>
-        </div>
-        <div className="kpi-card card">
-          <div className="kpi-value" data-testid="composable-availability">{aggregateMetrics.availability.toFixed(1)}%</div>
-          <div className="kpi-label">Availability</div>
-        </div>
+        <KPI label="Total Output" value={totalOutput.toLocaleString()} testId="composable-total-output" />
+        <KPI label="Overall OEE" value={`${agg.oee.toFixed(1)}%`} testId="composable-oee" />
+        <KPI label="Quality Rate" value={`${agg.quality.toFixed(1)}%`} testId="composable-quality" />
+        <KPI label="Availability" value={`${agg.availability.toFixed(1)}%`} testId="composable-availability" />
       </div>
 
-      {/* Line-by-line table */}
       <section className="production-lines-section">
-        <h2>Production Line Details</h2>
+        <h2>Line Details</h2>
         <table className="status-table" data-testid="composable-table">
           <thead>
-            <tr>
-              <th>Line</th>
-              <th>OEE</th>
-              <th>Availability</th>
-              <th>Performance</th>
-              <th>Quality</th>
-              <th>Status</th>
-            </tr>
+            <tr><th>Line</th><th>OEE</th><th>Availability</th><th>Performance</th><th>Quality</th><th>Status</th></tr>
           </thead>
           <tbody>
-            {lineMetrics.map(({ line, metrics, status }) => (
+            {rows.map(({ line, metrics, status }) => (
               <tr key={line.id}>
                 <td>{line.name}</td>
                 <td>{metrics.oee.toFixed(1)}%</td>
                 <td>{metrics.availability.toFixed(1)}%</td>
                 <td>{metrics.performance.toFixed(1)}%</td>
                 <td>{metrics.quality.toFixed(1)}%</td>
-                <td>
-                  <span className={`status-badge status--${status}`}>{status}</span>
-                </td>
+                <td><span className={`status-badge status--${status}`}>{status}</span></td>
               </tr>
             ))}
           </tbody>
         </table>
       </section>
 
-      {/* Alerts */}
       {alerts.length > 0 && (
         <section className="alerts-section">
           <h2>Alerts ({alerts.length})</h2>
           <ul className="alert-list" data-testid="composable-alerts">
-            {alerts.map((alert, i) => (
-              <li key={i} className={`alert-item card alert-severity--${alert.severity}`}>
-                {alert.severity === 'critical' && '🚨 '}
-                {alert.severity === 'warning' && '⚠️ '}
-                {alert.severity === 'info' && '🔐 '}
-                {alert.message}
+            {alerts.map((a, i) => (
+              <li key={i} className={`alert-item card alert-severity--${a.severity}`}>
+                {a.severity === 'critical' && '🚨 '}
+                {a.severity === 'warning' && '⚠️ '}
+                {a.severity === 'info' && '🔐 '}
+                {a.message}
               </li>
             ))}
           </ul>
         </section>
       )}
 
-      {/* Benefits explanation */}
-      <div className="grokking-callout grokking-callout--info">
-        <h3>📖 Grokking Simplicity — The Solution</h3>
-        <p>Following <em>Grokking Simplicity</em>'s key principles:</p>
-        <ul>
-          <li>
-            <strong>Separate calculations from actions:</strong> Pure functions like{' '}
-            <code>calcOEE()</code> can be tested with simple assertions — no mocking needed.
-          </li>
-          <li>
-            <strong>Stratified design:</strong> Higher layers (actions) depend on lower layers
-            (calculations → data), never the reverse.
-          </li>
-          <li>
-            <strong>Composition over inheritance:</strong> Components don't inherit from a base class.
-            They compose behavior by selecting which primitives to import.
-          </li>
-          <li>
-            <strong>Minimal coupling:</strong> A dashboard widget that only shows OEE numbers
-            imports <code>calcLineMetrics()</code> — no alert logic, no role checks come along.
-          </li>
-          <li>
-            <strong>Growing without breaking:</strong> Adding new calculations (e.g., shift-level OEE)
-            means adding new pure functions, not making the monolithic function bigger.
-          </li>
-        </ul>
+      {/* Stratified design reference */}
+      <div className="grokking-callout grokking-callout--solution">
+        <h3>Grokking Simplicity — Stratified Design</h3>
+        <div className="stratified-diagram">
+          <div className="stratum stratum--action">
+            <div className="stratum-label">⚡ Actions</div>
+            <div className="stratum-items">alertsForLine() · adminAlerts()</div>
+          </div>
+          <div className="stratum-arrow">↑ composes from ↑</div>
+          <div className="stratum stratum--calc">
+            <div className="stratum-label">🧮 Calculations</div>
+            <div className="stratum-items">calcLineMetrics() · calcAggregate() · classifyHealth()</div>
+          </div>
+          <div className="stratum-arrow">↑ operates on ↑</div>
+          <div className="stratum stratum--data">
+            <div className="stratum-label">📦 Data</div>
+            <div className="stratum-items">ProductionLine · OEEMetrics · LINES</div>
+          </div>
+        </div>
+        <p style={{ marginTop: '0.75rem' }}>
+          Each component composes only the primitives it needs.
+          Pure calculations are testable with simple assertions — no mocking.
+          Adding features means adding new primitives, not growing a monolith.
+        </p>
       </div>
+    </div>
+  );
+}
+
+function KPI({ label, value, testId }: { label: string; value: string; testId: string }) {
+  return (
+    <div className="kpi-card card">
+      <div className="kpi-value" data-testid={testId}>{value}</div>
+      <div className="kpi-label">{label}</div>
     </div>
   );
 }
