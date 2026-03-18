@@ -81,19 +81,33 @@ export function classifyHealth(oee: number, thresholds: { critical: number; warn
 // ── ACTIONS ──────────────────────────────────────────────────────────
 // Depend on context (role, thresholds, when they run). Built FROM calculations.
 
-export function alertsForLine(line: ProductionLine, metrics: OEEMetrics, thresholds: { critical: number }): Alert[] {
+export interface AlertThresholds {
+  oee: number;
+  downtimeMinutes: number;
+  quality: number;
+  defects: number;
+}
+
+export const DEFAULT_ALERT_THRESHOLDS: AlertThresholds = {
+  oee: 30,
+  downtimeMinutes: 60,
+  quality: 95,
+  defects: 15,
+};
+
+export function alertsForLine(line: ProductionLine, metrics: OEEMetrics, thresholds: AlertThresholds): Alert[] {
   const out: Alert[] = [];
-  if (metrics.oee < thresholds.critical)
+  if (metrics.oee < thresholds.oee)
     out.push({ severity: 'critical', message: `${line.name} OEE critically low (${metrics.oee.toFixed(1)}%)`, lineId: line.id });
-  if (line.downtimeMinutes > 60)
+  if (line.downtimeMinutes > thresholds.downtimeMinutes)
     out.push({ severity: 'warning', message: `${line.name} downtime ${line.downtimeMinutes}min`, lineId: line.id });
-  if (metrics.quality < 95)
+  if (metrics.quality < thresholds.quality)
     out.push({ severity: 'warning', message: `${line.name} quality ${metrics.quality.toFixed(1)}%`, lineId: line.id });
   return out;
 }
 
-export function adminAlerts(line: ProductionLine): Alert[] {
-  return line.defects > 15
+export function adminAlerts(line: ProductionLine, defectLimit: number): Alert[] {
+  return line.defects > defectLimit
     ? [{ severity: 'info', message: `[Admin] ${line.name} defects (${line.defects}) over limit`, lineId: line.id }]
     : [];
 }

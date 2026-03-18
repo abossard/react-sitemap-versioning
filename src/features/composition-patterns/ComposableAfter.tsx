@@ -10,13 +10,15 @@
 import { useAppStore } from '@core/store/app-store';
 import {
   type ProductionLine, type OEEMetrics, type HealthStatus, type Alert,
-  LINES, calcLineMetrics, calcAggregate, classifyHealth, alertsForLine, adminAlerts,
+  LINES, calcLineMetrics, calcAggregate, classifyHealth,
+  alertsForLine, adminAlerts, DEFAULT_ALERT_THRESHOLDS,
 } from './production-primitives';
 
 // ── COMPOSED AT BOOTSTRAP: this component builds its own functions ───
 // Each is a direct composition of primitives. No indirection, no wrapper layer.
 
 const THRESHOLDS = { critical: 30, warning: 60, good: 80 };
+const ALERT_THRESHOLDS = DEFAULT_ALERT_THRESHOLDS;
 
 /** Compose: line → full view-model for a table row */
 const toLineRow = (line: ProductionLine) => {
@@ -27,11 +29,11 @@ const toLineRow = (line: ProductionLine) => {
 
 /** Compose: line → alerts (base operational alerts only) */
 const toAlerts = (line: ProductionLine, metrics: OEEMetrics): Alert[] =>
-  alertsForLine(line, metrics, THRESHOLDS);
+  alertsForLine(line, metrics, ALERT_THRESHOLDS);
 
 /** Compose: line → admin-only alerts (separate concern, separate function) */
 const toAdminAlerts = (line: ProductionLine): Alert[] =>
-  adminAlerts(line);
+  adminAlerts(line, ALERT_THRESHOLDS.defects);
 
 /** Compose: rows → aggregate KPIs */
 const aggregateFrom = (rows: { metrics: OEEMetrics }[]) =>
